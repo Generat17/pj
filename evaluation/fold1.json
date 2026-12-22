@@ -1,0 +1,10 @@
+{
+  "fold": 1,
+  "threshold": 0.3,
+  "tp": 8,
+  "fp": 0,
+  "fn": 0,
+  "tn": 24,
+  "precision": 1.0,
+  "recall": 1.0
+}

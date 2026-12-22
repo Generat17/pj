@@ -152,7 +152,7 @@ def report(rows, out, simulated):
     <div><table><tr><th>Точка<th>Дата<th>Есть / всего<th>Активность<th>Медиана
     <th>Осадки, мм / ветер, м/с<th>Статус</tr>{''.join(lines)}</table></div></html>"""
     (out / "index.html").write_text(page, encoding="utf-8")
-    print(title, message, (out / "index.html").resolve(), sep="\n")
+    return title, message
 
 
 if __name__ == "__main__":
@@ -165,4 +165,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data = demo() if args.demo else observations(args.manifest, load_model())
     folder = args.out or Path("demo_report" if args.demo else "report")
-    report(list(analyze(data)), folder, args.demo)
+    title, message = report(list(analyze(data)), folder, args.demo)
+    print(title, message, (folder / "index.html").resolve(), sep="\n")

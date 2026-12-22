@@ -2,3 +2,7 @@ tensorflow==2.17.1
 tf-keras==2.17.0
 tensorflow-hub==0.16.1
 numpy==1.26.4
+streamlit==1.45.1
+scipy==1.15.3
+pyarrow==17.0.0
+setuptools==80.9.0

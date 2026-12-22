@@ -1,0 +1,3 @@
+site,date,wav,rain_mm,wind_ms
+Bereg,2026-05-01,audio/01.wav,0,2
+Bereg,2026-05-02,audio/02.wav,0,1.5

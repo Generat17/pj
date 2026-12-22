@@ -3,3 +3,6 @@ __pycache__/
 report/
 *.wav
 manifest.csv
+/dashboard.zip
+/demo_report/*.csv
+/demo_report/*.txt

@@ -4,11 +4,6 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-readme = root / "README.md"
-marker = "<!-- screenshots -->"
-gallery = """![Демонстрационная панель мониторинга](docs/dashboard.png)
-
-![Результаты проверки YAMNet на ESC-50](docs/research.png)"""
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
@@ -23,7 +18,3 @@ with sync_playwright() as pw:
     page.get_by_text("95,12%", exact=True).wait_for()
     page.screenshot(path=root / "docs/research.png", animations="disabled")
     browser.close()
-
-content = readme.read_text(encoding="utf-8-sig")
-if marker in content:
-    readme.write_text(content.replace(marker, gallery), encoding="utf-8")
